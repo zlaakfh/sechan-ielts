@@ -1,0 +1,4 @@
+.supabase.json
+scripts/.ielts_cur.json
+scripts/.ielts_body.json
+.DS_Store

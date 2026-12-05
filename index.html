@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sechan IELTS · 호주 이민 영어</title>
+<meta name="description" content="세찬님 전용 IELTS 4영역 훈련 웹앱 — 리스닝·스피킹·리딩·라이팅, 제미나이 공부방, 오답·첨삭·어휘·모의고사 기록">
+<meta name="theme-color" content="#f6f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="sechan IELTS">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%87%A6%F0%9F%87%BA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<!-- ── 잠금 화면 ─────────────────────────────────────────────── -->
+<div id="lock-screen" class="lock" hidden>
+  <div class="lock-inner">
+    <div class="lock-mark">🇦🇺</div>
+    <h1 class="lock-title">sechan IELTS</h1>
+    <p class="lock-sub">호주 이민 영어 · 비밀번호 4자리</p>
+    <div class="dots" id="pin-dots"><span></span><span></span><span></span><span></span></div>
+    <div class="keypad" id="keypad">
+      <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+      <button type="button" class="key-ghost" data-key="clear">C</button><button type="button" data-key="0">0</button><button type="button" class="key-ghost" data-key="back">⌫</button>
+    </div>
+    <p class="lock-error" id="lock-error" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- ── 앱 ─────────────────────────────────────────────────── -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark">🇦🇺</span>
+        <span class="brand-text"><strong>sechan IELTS</strong><small>호주 이민 · 4영역 훈련</small></span>
+      </a>
+      <div class="top-actions">
+        <a class="hub-link" href="https://zlaakfh.github.io/sechan-study/" target="_blank" rel="noopener" title="전공·코딩 공부방">📚 <span>세찬 스터디</span> ↗</a>
+        <a class="hub-link" href="https://zlaakfh.github.io/sechan-board/" target="_blank" rel="noopener" title="생활·프로젝트 보드">📋 <span>세찬 보드</span> ↗</a>
+        <span class="sync-badge" id="sync-badge" data-state="idle" title="동기화 상태">○</span>
+        <button type="button" class="icon-btn" id="btn-theme" title="테마 전환" aria-label="테마 전환">🌙</button>
+        <button type="button" class="icon-btn" id="btn-lock" title="잠그기" aria-label="잠그기">🔒</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="IELTS 영역">
+      <a class="tab" data-tab="home" href="#/">🏠 홈</a>
+      <a class="tab" data-tab="listening" href="#/listening">🎧 리스닝</a>
+      <a class="tab" data-tab="speaking" href="#/speaking">🗣️ 스피킹</a>
+      <a class="tab" data-tab="reading" href="#/reading">📖 리딩</a>
+      <a class="tab" data-tab="writing" href="#/writing">✍️ 라이팅</a>
+      <a class="tab" data-tab="vocab" href="#/vocab">📚 단어·메모</a>
+    </nav>
+  </header>
+
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
