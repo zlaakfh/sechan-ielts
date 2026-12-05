@@ -823,7 +823,7 @@
       <div class="sec-title" style="margin:0 0 8px"><h2>🗒️ 자유 메모장</h2><span>IELTS 공부 중 아무거나 — 기기 간 자동 저장</span></div>
       <div class="memo-wrap">
         <textarea id="free-memo-text" placeholder="예:&#10;- 리스닝 Section 3가 계속 약하다 → 화자 3명 대화부터&#10;- Writing Task 1 overview 문장 5개 외우기&#10;- 시험 접수 알아보기">${esc(state.data.memo.text)}</textarea>
-        <div class="memo-foot"><span id="memo-state">${state.data.memo.updatedAt ? '마지막 저장 ' + esc(fmtDay(state.data.memo.updatedAt)) : '아직 비어 있음'}</span><span id="memo-count">${state.data.memo.text.length}자</span></div>
+        <div class="memo-foot"><span id="memo-state">${state.data.memo.text.trim() && state.data.memo.updatedAt ? '마지막 저장 ' + esc(fmtDay(state.data.memo.updatedAt)) : '아직 비어 있음'}</span><span id="memo-count">${state.data.memo.text.length}자</span></div>
       </div>
     </section>`;
   }
