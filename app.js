@@ -787,7 +787,7 @@
         <summary>모의고사 점수 추가</summary>
         <form class="form" data-form="mock">
           <div class="row">
-            <label>응시일 <input name="date" type="date" value="${todayStr()}" required></label>
+            <label>응시일 <input name="date" type="date" value="${todayStr()}"></label>
             <label>메모 <input name="note" placeholder="예: Cambridge 18 Test 2"></label>
           </div>
           <div class="row">
