@@ -353,8 +353,8 @@
         state.data.savedAt = row.data.savedAt || row.updatedAt;
         saveLocal();
         if (!editing) renderAll();
-        setSync('saved');
       }
+      setSync('saved');
     } catch (e) { setSync('error'); }
   }
 
