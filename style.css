@@ -67,17 +67,25 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 
 /* ── 잠금 화면 ───────────────────────────── */
 .lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:60}
-.lock-inner{width:100%;max-width:260px;text-align:center}
-.lock-mark{font-size:32px;line-height:1}
-.lock-title{margin:8px 0 3px;font-size:20px;letter-spacing:-.02em}
-.lock-sub{margin:0 0 16px;color:var(--muted);font-size:12.5px}
-.dots{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
-.dots span{width:10px;height:10px;border-radius:50%;background:var(--line-strong);transition:background .12s,transform .12s}
-.dots span.on{background:var(--accent);transform:scale(1.15)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto}
-.keypad button{height:54px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:18px;font-weight:600;cursor:pointer}
-.keypad button:active{background:var(--accent-soft);border-color:var(--accent)}
-.keypad .key-ghost{font-size:14px;color:var(--muted)}
+.lock-inner{width:100%;max-width:300px;text-align:center}
+.lock-mark{font-size:38px;line-height:1}
+.lock-title{margin:10px 0 6px;font-size:21px;letter-spacing:-.02em}
+.lock-sub{margin:0 0 20px;color:var(--muted);font-size:13px}
+/* iOS 잠금 화면처럼 비었을 때는 테두리만 있는 빈 원 */
+.dots{display:flex;gap:24px;justify-content:center;margin-bottom:26px}
+.dots span{box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;transition:background .12s,border-color .12s,transform .12s}
+.dots span.on{background:var(--accent);border-color:var(--accent);transform:scale(1.12)}
+/* iOS 암호 잠금 화면 비율의 원형 숫자판 (3×74px + 간격 = 약 258×344px) */
+.keypad{display:grid;grid-template-columns:repeat(3,74px);justify-content:center;gap:16px 18px}
+.keypad button{
+  width:74px;height:74px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  font-size:26px;font-weight:500;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,transform .1s;
+}
+.keypad button:active{background:var(--accent-soft);border-color:var(--accent);transform:scale(.96)}
+.keypad .key-ghost{background:transparent;border-color:transparent;font-size:18px;color:var(--muted)}
+.keypad .key-ghost:active{background:transparent;border-color:transparent;color:var(--ink-2);transform:scale(.92)}
 .lock-error{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:12.5px}
 
 /* ── 상단바 ─────────────────────────────── */
