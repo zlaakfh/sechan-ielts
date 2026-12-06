@@ -67,18 +67,18 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 
 /* ── 잠금 화면 ───────────────────────────── */
 .lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:60}
-.lock-inner{width:min(360px,88vw);text-align:center}
-.lock-mark{font-size:44px;line-height:1}
-.lock-title{margin:12px 0 4px;font-size:23px;letter-spacing:-.02em}
-.lock-sub{margin:0 0 22px;color:var(--muted);font-size:13.5px}
-.dots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
-.dots span{width:11px;height:11px;border-radius:50%;background:var(--line-strong);transition:background .12s,transform .12s}
+.lock-inner{width:100%;max-width:260px;text-align:center}
+.lock-mark{font-size:32px;line-height:1}
+.lock-title{margin:8px 0 3px;font-size:20px;letter-spacing:-.02em}
+.lock-sub{margin:0 0 16px;color:var(--muted);font-size:12.5px}
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line-strong);transition:background .12s,transform .12s}
 .dots span.on{background:var(--accent);transform:scale(1.15)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.keypad button{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:20px;font-weight:600;cursor:pointer}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto}
+.keypad button{height:54px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:18px;font-weight:600;cursor:pointer}
 .keypad button:active{background:var(--accent-soft);border-color:var(--accent)}
-.keypad .key-ghost{font-size:15px;color:var(--muted)}
-.lock-error{min-height:22px;margin:14px 0 0;color:var(--bad);font-size:13px}
+.keypad .key-ghost{font-size:14px;color:var(--muted)}
+.lock-error{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:12.5px}
 
 /* ── 상단바 ─────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
